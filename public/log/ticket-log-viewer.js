@@ -2878,6 +2878,22 @@ var ta = {
 		loaderArea: "Fläche",
 		module: "Von {plugin}",
 		slot: "Platz",
+		tabLootbox: "Lootboxen",
+		lb_s_open: "Offen",
+		lb_s_opened: "Geöffnet",
+		lb_s_lost: "Verloren",
+		lb_s_copies: "Mit Kopien",
+		lb_st_open: "Offen",
+		lb_st_opened: "Geöffnet",
+		lb_st_lost: "Verloren",
+		lb_st_replaced: "Ersetzt",
+		lb_st_old: "Unbekannt",
+		lb_copiesN: "{n}× Kopie",
+		lb_give: "an {player} vergeben (von {by})",
+		lb_replace: "an {player} als Ersatz für {serial}",
+		lb_open: "{player} hat sie geöffnet: {items}",
+		lb_lost: "bei {player} verloren gegangen",
+		lb_copy: "{player} wollte eine Kopie öffnen - abgelehnt",
 		nearPlayers: "Spieler in der Nähe",
 		entitiesNear: "Entities in der Nähe",
 		tilesNear: "Block-Entities",
@@ -3003,6 +3019,22 @@ var ta = {
 		loaderArea: "Area",
 		module: "From {plugin}",
 		slot: "Slot",
+		tabLootbox: "Loot boxes",
+		lb_s_open: "Open",
+		lb_s_opened: "Opened",
+		lb_s_lost: "Lost",
+		lb_s_copies: "With copies",
+		lb_st_open: "Open",
+		lb_st_opened: "Opened",
+		lb_st_lost: "Lost",
+		lb_st_replaced: "Replaced",
+		lb_st_old: "Unknown",
+		lb_copiesN: "{n}× copy",
+		lb_give: "given to {player} (by {by})",
+		lb_replace: "given to {player} as replacement for {serial}",
+		lb_open: "{player} opened it: {items}",
+		lb_lost: "lost by {player}",
+		lb_copy: "{player} tried to open a copy - refused",
 		nearPlayers: "Players nearby",
 		entitiesNear: "Entities nearby",
 		tilesNear: "Block entities",
@@ -3859,9 +3891,89 @@ function Wa(e, t) {
 	}, [() => aa(t.part.status?.tone), () => na(t.lang, "module", { plugin: t.part.plugin })]), q(e, i), ze();
 }
 //#endregion
+//#region src/ticketlog/LootboxPart.svelte
+var Ga = /* @__PURE__ */ K("<span class=\"badge bad svelte-gjuhd6\"> </span>"), Ka = /* @__PURE__ */ K("<li class=\"svelte-gjuhd6\"><span></span><span class=\"when svelte-gjuhd6\"> </span><span> </span></li>"), qa = /* @__PURE__ */ K("<ol class=\"events svelte-gjuhd6\"></ol>"), Ja = /* @__PURE__ */ K("<div><button class=\"line svelte-gjuhd6\"><span class=\"sn svelte-gjuhd6\"> </span> <span class=\"box svelte-gjuhd6\"> </span> <span class=\"last svelte-gjuhd6\"> </span> <span class=\"badges svelte-gjuhd6\"><!> <span> </span></span></button> <!></div>"), Ya = /* @__PURE__ */ K("<section class=\"lbpart svelte-gjuhd6\"><dl class=\"counts svelte-gjuhd6\"><div class=\"svelte-gjuhd6\"><dt class=\"svelte-gjuhd6\"> </dt><dd class=\"svelte-gjuhd6\"> </dd></div> <div class=\"svelte-gjuhd6\"><dt class=\"svelte-gjuhd6\"> </dt><dd class=\"svelte-gjuhd6\"> </dd></div> <div class=\"svelte-gjuhd6\"><dt class=\"svelte-gjuhd6\"> </dt><dd> </dd></div> <div class=\"svelte-gjuhd6\"><dt class=\"svelte-gjuhd6\"> </dt><dd> </dd></div></dl> <div class=\"rows svelte-gjuhd6\"></div></section>");
+function Xa(e, t) {
+	Re(t, !0);
+	let n = (e, n) => na(t.lang, e, n), r = /* @__PURE__ */ I(null), i = {
+		open: "info",
+		opened: "good",
+		lost: "warn",
+		replaced: "muted",
+		old: "muted"
+	}, a = {
+		give: "info",
+		replace: "info",
+		open: "good",
+		copy: "bad",
+		lost: "warn"
+	}, o = (e) => new Date(e).toLocaleString(t.lang === "de" ? "de-AT" : "en-GB", {
+		dateStyle: "short",
+		timeStyle: "short"
+	});
+	function s(e) {
+		return e.kind === "give" ? n("lb_give", {
+			player: e.name,
+			by: e.by
+		}) : e.kind === "replace" ? n("lb_replace", {
+			player: e.name,
+			serial: e.by.replace(/^replace /, "")
+		}) : e.kind === "open" ? n("lb_open", {
+			player: e.name,
+			items: e.items.join(", ")
+		}) : e.kind === "lost" ? n("lb_lost", { player: e.name }) : e.kind === "copy" ? n("lb_copy", { player: e.name }) : e.kind;
+	}
+	var c = Ya(), l = R(c), u = R(l), d = R(u), f = z(d, !0), p = z(B(d), !0);
+	N(u);
+	var m = B(u, 2), h = R(m), g = z(h, !0), _ = z(B(h), !0);
+	N(m);
+	var v = B(m, 2), y = R(v), b = z(y, !0), x = B(y);
+	let S;
+	var ee = z(x, !0);
+	N(v);
+	var te = B(v, 2), C = R(te), w = z(C, !0), T = B(C);
+	let ne;
+	var re = z(T, !0);
+	N(te), N(l);
+	var ie = B(l, 2);
+	Z(ie, 21, () => t.part.boxes, (e) => e.serial, (e, t) => {
+		var c = Ja(), l = R(c), u = R(l), d = z(u, !0), f = B(u, 2), p = z(f, !0), m = B(f, 2), h = z(m, !0), g = B(m, 2), _ = R(g), v = (e) => {
+			var r = Ga(), i = z(r, !0);
+			V((e) => J(i, e), [() => n("lb_copiesN", { n: W(t).copies })]), q(e, r);
+		};
+		Y(_, (e) => {
+			W(t).copies && e(v);
+		});
+		var y = B(_, 2), b = z(y, !0);
+		N(g), N(l);
+		var x = B(l, 2), S = (e) => {
+			var n = qa();
+			Z(n, 21, () => W(t).events, X, (e, t) => {
+				var n = Ka(), r = R(n), i = B(r), c = z(i, !0), l = z(B(i), !0);
+				N(n), V((e, n) => {
+					ei(r, 1, `dot ${a[W(t).kind] ?? ""}`, "svelte-gjuhd6"), J(c, e), J(l, n);
+				}, [() => o(W(t).at), () => s(W(t))]), q(e, n);
+			}), N(n), q(e, n);
+		};
+		Y(x, (e) => {
+			W(r) === W(t).serial && e(S);
+		}), N(c), V((e, n) => {
+			ei(c, 1, `row r${W(t).rarity ?? ""}`, "svelte-gjuhd6"), Q(l, "aria-expanded", W(r) === W(t).serial), J(d, W(t).serial), J(p, W(t).boxTitle), J(h, e), ei(y, 1, `badge ${i[W(t).state] ?? ""}`, "svelte-gjuhd6"), J(b, n);
+		}, [() => W(t).events.length ? s(W(t).events[W(t).events.length - 1]) : "", () => n("lb_st_" + W(t).state)]), G("click", l, () => L(r, W(r) === W(t).serial ? null : W(t).serial, !0)), q(e, c);
+	}), N(ie), N(c), V((e, n, r, i) => {
+		J(f, e), J(p, t.part.counts.open), J(g, n), J(_, t.part.counts.opened), J(b, r), S = ei(x, 1, "svelte-gjuhd6", null, S, { warn: t.part.counts.lost }), J(ee, t.part.counts.lost), J(w, i), ne = ei(T, 1, "svelte-gjuhd6", null, ne, { bad: t.part.counts.copies }), J(re, t.part.counts.copies);
+	}, [
+		() => n("lb_s_open"),
+		() => n("lb_s_opened"),
+		() => n("lb_s_lost"),
+		() => n("lb_s_copies")
+	]), q(e, c), ze();
+}
+pr(["click"]);
+//#endregion
 //#region src/ticketlog/TicketLog.svelte
-var Ga = /* @__PURE__ */ K("<button role=\"tab\"> </button>"), Ka = /* @__PURE__ */ K("<dt class=\"svelte-1y95gkm\"> </dt><dd class=\"svelte-1y95gkm\"> </dd> <dt class=\"svelte-1y95gkm\"> </dt><dd class=\"svelte-1y95gkm\"> </dd>", 1), qa = /* @__PURE__ */ K("<dt class=\"svelte-1y95gkm\"> </dt><dd class=\"svelte-1y95gkm\"> </dd>", 1), Ja = /* @__PURE__ */ K("<div class=\"crow svelte-1y95gkm\"><span class=\"svelte-1y95gkm\"> </span><b class=\"svelte-1y95gkm\"> </b></div>"), Ya = /* @__PURE__ */ K("<span class=\"muted small\">-</span>"), Xa = /* @__PURE__ */ K("<div><h4 class=\"svelte-1y95gkm\"> </h4> <!></div>"), Za = /* @__PURE__ */ K("<section class=\"block svelte-1y95gkm\"><h3 class=\"svelte-1y95gkm\"><span class=\"muted\"> </span> <small class=\"muted svelte-1y95gkm\"> </small></h3> <dl class=\"svelte-1y95gkm\"><dt class=\"svelte-1y95gkm\"> </dt><dd class=\"svelte-1y95gkm\"> <small class=\"muted\"> </small></dd> <dt class=\"svelte-1y95gkm\"> </dt><dd class=\"svelte-1y95gkm\"> </dd> <dt class=\"svelte-1y95gkm\"> </dt><dd class=\"svelte-1y95gkm\"> </dd> <!> <!> <dt class=\"svelte-1y95gkm\"> </dt><dd class=\"svelte-1y95gkm\"> </dd> <!></dl> <div class=\"counts svelte-1y95gkm\"><!> <div><h4 class=\"svelte-1y95gkm\"> <small class=\"muted\"> </small></h4> <!></div></div></section>"), Qa = /* @__PURE__ */ K("<div class=\"cols svelte-1y95gkm\"></div>"), $a = /* @__PURE__ */ K("<div class=\"pane svelte-1y95gkm\"><!> <!></div>"), eo = /* @__PURE__ */ K("<button role=\"tab\"><span class=\"svelte-1y95gkm\"> </span><b> </b><small class=\"svelte-1y95gkm\"> </small></button>"), to = /* @__PURE__ */ K("<button> </button>"), no = /* @__PURE__ */ K("<div class=\"crow svelte-1y95gkm\"><span class=\"svelte-1y95gkm\"> <small class=\"muted\"> </small></span> <b class=\"svelte-1y95gkm\"> </b></div>"), ro = /* @__PURE__ */ K("<div class=\"crow svelte-1y95gkm\"><span class=\"svelte-1y95gkm\"> <small class=\"muted\"> </small></span><b class=\"svelte-1y95gkm\"> </b></div>"), io = /* @__PURE__ */ K("<section class=\"block svelte-1y95gkm\"><h3 class=\"svelte-1y95gkm\"> <small class=\"muted svelte-1y95gkm\"> </small></h3> <!></section>"), ao = /* @__PURE__ */ K("<div class=\"pane svelte-1y95gkm\"><div class=\"mtiles svelte-1y95gkm\" role=\"tablist\"></div> <div class=\"zoom svelte-1y95gkm\"><span class=\"muted small\"> </span> <div class=\"seg svelte-1y95gkm\" role=\"group\"></div></div> <!> <div class=\"cols svelte-1y95gkm\"><section class=\"block svelte-1y95gkm\"><h3 class=\"svelte-1y95gkm\"> <small class=\"muted svelte-1y95gkm\"> </small></h3> <!></section> <!></div></div>"), oo = /* @__PURE__ */ K("<div class=\"seg svelte-1y95gkm\"></div>"), so = /* @__PURE__ */ K("<button class=\"more svelte-1y95gkm\"> </button>"), co = /* @__PURE__ */ K("<span class=\"src svelte-1y95gkm\"> </span>"), lo = /* @__PURE__ */ K("<button><span class=\"lt svelte-1y95gkm\"> </span> <!> <span class=\"tx svelte-1y95gkm\"> </span></button>"), uo = /* @__PURE__ */ K("<p class=\"muted small svelte-1y95gkm\"> </p>"), fo = /* @__PURE__ */ K("<div class=\"pane svelte-1y95gkm\"><div class=\"filters svelte-1y95gkm\"><div class=\"seg svelte-1y95gkm\"></div> <!> <input type=\"search\" class=\"svelte-1y95gkm\"/></div> <div class=\"lines svelte-1y95gkm\"><!> <!> <!> <!></div></div>"), po = /* @__PURE__ */ K("<span> <small class=\"svelte-1y95gkm\"> </small></span>"), mo = /* @__PURE__ */ K("<div class=\"pane cols svelte-1y95gkm\"><section class=\"block svelte-1y95gkm\"><h3 class=\"svelte-1y95gkm\"> </h3> <dl class=\"svelte-1y95gkm\"><dt class=\"svelte-1y95gkm\"> </dt><dd class=\"svelte-1y95gkm\"> </dd> <dt class=\"svelte-1y95gkm\">Minecraft</dt><dd class=\"svelte-1y95gkm\"> </dd> <dt class=\"svelte-1y95gkm\">MRadmin</dt><dd class=\"svelte-1y95gkm\"> </dd> <dt class=\"svelte-1y95gkm\">Java</dt><dd class=\"svelte-1y95gkm\"> </dd> <dt class=\"svelte-1y95gkm\"> </dt><dd class=\"svelte-1y95gkm\"> </dd> <dt class=\"svelte-1y95gkm\"> </dt><dd class=\"svelte-1y95gkm\"> </dd> <dt class=\"svelte-1y95gkm\"> </dt><dd class=\"svelte-1y95gkm\"> </dd> <dt class=\"svelte-1y95gkm\"> </dt><dd class=\"svelte-1y95gkm\"> </dd> <dt class=\"svelte-1y95gkm\"> </dt><dd class=\"svelte-1y95gkm\"> </dd></dl></section> <section class=\"block svelte-1y95gkm\"><h3 class=\"svelte-1y95gkm\"> </h3> <div class=\"plist svelte-1y95gkm\"></div></section></div>"), ho = /* @__PURE__ */ K("<section class=\"card tlog svelte-1y95gkm\"><!> <div class=\"ttabs svelte-1y95gkm\" role=\"tablist\"></div> <!></section>");
-function go(e, t) {
+var Za = /* @__PURE__ */ K("<button role=\"tab\"> </button>"), Qa = /* @__PURE__ */ K("<dt class=\"svelte-1y95gkm\"> </dt><dd class=\"svelte-1y95gkm\"> </dd> <dt class=\"svelte-1y95gkm\"> </dt><dd class=\"svelte-1y95gkm\"> </dd>", 1), $a = /* @__PURE__ */ K("<dt class=\"svelte-1y95gkm\"> </dt><dd class=\"svelte-1y95gkm\"> </dd>", 1), eo = /* @__PURE__ */ K("<div class=\"crow svelte-1y95gkm\"><span class=\"svelte-1y95gkm\"> </span><b class=\"svelte-1y95gkm\"> </b></div>"), to = /* @__PURE__ */ K("<span class=\"muted small\">-</span>"), no = /* @__PURE__ */ K("<div><h4 class=\"svelte-1y95gkm\"> </h4> <!></div>"), ro = /* @__PURE__ */ K("<section class=\"block svelte-1y95gkm\"><h3 class=\"svelte-1y95gkm\"><span class=\"muted\"> </span> <small class=\"muted svelte-1y95gkm\"> </small></h3> <dl class=\"svelte-1y95gkm\"><dt class=\"svelte-1y95gkm\"> </dt><dd class=\"svelte-1y95gkm\"> <small class=\"muted\"> </small></dd> <dt class=\"svelte-1y95gkm\"> </dt><dd class=\"svelte-1y95gkm\"> </dd> <dt class=\"svelte-1y95gkm\"> </dt><dd class=\"svelte-1y95gkm\"> </dd> <!> <!> <dt class=\"svelte-1y95gkm\"> </dt><dd class=\"svelte-1y95gkm\"> </dd> <!></dl> <div class=\"counts svelte-1y95gkm\"><!> <div><h4 class=\"svelte-1y95gkm\"> <small class=\"muted\"> </small></h4> <!></div></div></section>"), io = /* @__PURE__ */ K("<div class=\"cols svelte-1y95gkm\"></div>"), ao = /* @__PURE__ */ K("<div class=\"pane svelte-1y95gkm\"><!> <!></div>"), oo = /* @__PURE__ */ K("<button role=\"tab\"><span class=\"svelte-1y95gkm\"> </span><b> </b><small class=\"svelte-1y95gkm\"> </small></button>"), so = /* @__PURE__ */ K("<button> </button>"), co = /* @__PURE__ */ K("<div class=\"crow svelte-1y95gkm\"><span class=\"svelte-1y95gkm\"> <small class=\"muted\"> </small></span> <b class=\"svelte-1y95gkm\"> </b></div>"), lo = /* @__PURE__ */ K("<div class=\"crow svelte-1y95gkm\"><span class=\"svelte-1y95gkm\"> <small class=\"muted\"> </small></span><b class=\"svelte-1y95gkm\"> </b></div>"), uo = /* @__PURE__ */ K("<section class=\"block svelte-1y95gkm\"><h3 class=\"svelte-1y95gkm\"> <small class=\"muted svelte-1y95gkm\"> </small></h3> <!></section>"), fo = /* @__PURE__ */ K("<div class=\"pane svelte-1y95gkm\"><div class=\"mtiles svelte-1y95gkm\" role=\"tablist\"></div> <div class=\"zoom svelte-1y95gkm\"><span class=\"muted small\"> </span> <div class=\"seg svelte-1y95gkm\" role=\"group\"></div></div> <!> <div class=\"cols svelte-1y95gkm\"><section class=\"block svelte-1y95gkm\"><h3 class=\"svelte-1y95gkm\"> <small class=\"muted svelte-1y95gkm\"> </small></h3> <!></section> <!></div></div>"), po = /* @__PURE__ */ K("<div class=\"seg svelte-1y95gkm\"></div>"), mo = /* @__PURE__ */ K("<button class=\"more svelte-1y95gkm\"> </button>"), ho = /* @__PURE__ */ K("<span class=\"src svelte-1y95gkm\"> </span>"), go = /* @__PURE__ */ K("<button><span class=\"lt svelte-1y95gkm\"> </span> <!> <span class=\"tx svelte-1y95gkm\"> </span></button>"), _o = /* @__PURE__ */ K("<p class=\"muted small svelte-1y95gkm\"> </p>"), vo = /* @__PURE__ */ K("<div class=\"pane svelte-1y95gkm\"><div class=\"filters svelte-1y95gkm\"><div class=\"seg svelte-1y95gkm\"></div> <!> <input type=\"search\" class=\"svelte-1y95gkm\"/></div> <div class=\"lines svelte-1y95gkm\"><!> <!> <!> <!></div></div>"), yo = /* @__PURE__ */ K("<span> <small class=\"svelte-1y95gkm\"> </small></span>"), bo = /* @__PURE__ */ K("<div class=\"pane cols svelte-1y95gkm\"><section class=\"block svelte-1y95gkm\"><h3 class=\"svelte-1y95gkm\"> </h3> <dl class=\"svelte-1y95gkm\"><dt class=\"svelte-1y95gkm\"> </dt><dd class=\"svelte-1y95gkm\"> </dd> <dt class=\"svelte-1y95gkm\">Minecraft</dt><dd class=\"svelte-1y95gkm\"> </dd> <dt class=\"svelte-1y95gkm\">MRadmin</dt><dd class=\"svelte-1y95gkm\"> </dd> <dt class=\"svelte-1y95gkm\">Java</dt><dd class=\"svelte-1y95gkm\"> </dd> <dt class=\"svelte-1y95gkm\"> </dt><dd class=\"svelte-1y95gkm\"> </dd> <dt class=\"svelte-1y95gkm\"> </dt><dd class=\"svelte-1y95gkm\"> </dd> <dt class=\"svelte-1y95gkm\"> </dt><dd class=\"svelte-1y95gkm\"> </dd> <dt class=\"svelte-1y95gkm\"> </dt><dd class=\"svelte-1y95gkm\"> </dd> <dt class=\"svelte-1y95gkm\"> </dt><dd class=\"svelte-1y95gkm\"> </dd></dl></section> <section class=\"block svelte-1y95gkm\"><h3 class=\"svelte-1y95gkm\"> </h3> <div class=\"plist svelte-1y95gkm\"></div></section></div>"), xo = /* @__PURE__ */ K("<section class=\"card tlog svelte-1y95gkm\"><!> <div class=\"ttabs svelte-1y95gkm\" role=\"tablist\"></div> <!></section>");
+function So(e, t) {
 	Re(t, !0);
 	let n = yi(t, "lang", 3, "de"), r = (e, t) => na(n(), e, t), i = (e) => e == null ? "-" : Math.round(e).toLocaleString(), a = (e) => e == null ? "-" : e.toFixed(1) + " ms", o = (e) => e == null ? "-" : Math.round(e) + " %", s = (e) => e == null ? "-" : e >= 1024 ? (e / 1024).toFixed(1) + " GB" : Math.round(e) + " MB", c = (e) => e == null ? "-" : e.toFixed(1), l = (e) => new Date(e).toLocaleTimeString([], {
 		hour: "2-digit",
@@ -3920,6 +4032,10 @@ function go(e, t) {
 			id: "module",
 			label: t.log.module.title
 		},
+		t.log.lootboxes && {
+			id: "lootbox",
+			label: r("tabLootbox")
+		},
 		(W(g) || W(_).length) && {
 			id: "map",
 			label: r("tabMap")
@@ -3936,7 +4052,7 @@ function go(e, t) {
 			id: "server",
 			label: r("tabServer")
 		}
-	].filter(Boolean)), x = /* @__PURE__ */ I(Ht(rr(() => t.log.module ? "module" : t.log.area || t.log.timeline || t.log.player ? "map" : "log"))), S = (e, t = Math.max) => W(f).length ? t(...W(f).map((t) => t[e] ?? 0)) : null, ee = /* @__PURE__ */ P(() => S("tps", Math.min)), te = /* @__PURE__ */ P(() => S("msptMax")), C = /* @__PURE__ */ P(() => [
+	].filter(Boolean)), x = /* @__PURE__ */ I(Ht(rr(() => t.log.module ? "module" : t.log.lootboxes && t.log.ticket?.category === "lootbox" ? "lootbox" : t.log.area || t.log.timeline || t.log.player ? "map" : "log"))), S = (e, t = Math.max) => W(f).length ? t(...W(f).map((t) => t[e] ?? 0)) : null, ee = /* @__PURE__ */ P(() => S("tps", Math.min)), te = /* @__PURE__ */ P(() => S("msptMax")), C = /* @__PURE__ */ P(() => [
 		{
 			id: "tps",
 			label: "TPS",
@@ -4071,7 +4187,7 @@ function go(e, t) {
 		let t = e.offsetTop;
 		(t < W(pe).scrollTop || t > W(pe).scrollTop + W(pe).clientHeight - e.offsetHeight) && (W(pe).scrollTop = t - W(pe).clientHeight / 2);
 	});
-	var me = ho(), j = R(me);
+	var me = xo(), j = R(me);
 	La(j, {
 		get lang() {
 			return n();
@@ -4094,7 +4210,7 @@ function go(e, t) {
 	});
 	var he = B(j, 2);
 	Z(he, 21, () => W(b), (e) => e.id, (e, t) => {
-		var n = Ga();
+		var n = Za();
 		let r;
 		var i = z(n, !0);
 		V(() => {
@@ -4117,7 +4233,16 @@ function go(e, t) {
 			}
 		});
 	}, _e = (e) => {
-		var i = $a(), a = R(i), o = (e) => {
+		Xa(e, {
+			get part() {
+				return t.log.lootboxes;
+			},
+			get lang() {
+				return n();
+			}
+		});
+	}, ve = (e) => {
+		var i = ao(), a = R(i), o = (e) => {
 			{
 				let i = /* @__PURE__ */ P(() => t.log.module?.area ? {
 					...t.log.module.area,
@@ -4144,20 +4269,20 @@ function go(e, t) {
 			W(g) && e(o);
 		});
 		var s = B(a, 2), c = (e) => {
-			var t = Qa();
+			var t = io();
 			Z(t, 21, () => W(_), X, (e, t) => {
 				let n = () => W(t).who, i = () => W(t).p, a = () => W(t).onMap;
-				var o = Za(), s = R(o), c = R(s), l = z(c, !0), u = B(c), d = z(B(u), !0);
+				var o = ro(), s = R(o), c = R(s), l = z(c, !0), u = B(c), d = z(B(u), !0);
 				N(s);
 				var f = B(s, 2), p = R(f), h = z(p, !0), g = B(p), _ = R(g), v = z(B(_));
 				N(g);
 				var y = B(g, 2), b = z(y, !0), x = B(y), S = z(x), ee = B(x, 2), te = z(ee, !0), C = B(ee), w = z(C), T = B(C, 2), ne = (e) => {
-					var t = Ka(), n = Zt(t), a = z(n, !0), o = B(n), s = z(o), c = B(o, 2), l = z(c, !0), u = z(B(c), !0);
+					var t = Qa(), n = Zt(t), a = z(n, !0), o = B(n), s = z(o), c = B(o, 2), l = z(c, !0), u = z(B(c), !0);
 					V((e, t) => {
 						J(a, e), J(s, `❤ ${i().health ?? ""}/${i().maxHealth ?? ""} · 🍗 ${i().food ?? ""} · Lvl ${i().level ?? ""}`), J(l, t), J(u, i().hand ?? "-");
 					}, [() => r("state"), () => r("hand")]), q(e, t);
 				}, re = (e) => {
-					var t = qa(), n = Zt(t), a = z(n, !0), o = z(B(n), !0);
+					var t = $a(), n = Zt(t), a = z(n, !0), o = z(B(n), !0);
 					V((e) => {
 						J(a, e), J(o, i().level);
 					}, [() => r("level")]), q(e, t);
@@ -4166,7 +4291,7 @@ function go(e, t) {
 					a() ? e(re, -1) : e(ne);
 				});
 				var ie = B(T, 2), ae = (e) => {
-					var t = qa(), n = Zt(t), a = z(n, !0), o = z(B(n), !0);
+					var t = $a(), n = Zt(t), a = z(n, !0), o = z(B(n), !0);
 					V((e, t) => {
 						J(a, e), J(o, t);
 					}, [() => r("effects"), () => i().effects.join(", ")]), q(e, t);
@@ -4175,7 +4300,7 @@ function go(e, t) {
 					i().effects?.length && e(ae);
 				});
 				var E = B(ie, 2), D = z(E, !0), oe = B(E), se = z(oe), ce = B(oe, 2), le = (e) => {
-					var t = qa(), n = Zt(t), a = z(n, !0), o = z(B(n), !0);
+					var t = $a(), n = Zt(t), a = z(n, !0), o = z(B(n), !0);
 					V((e, t) => {
 						J(a, e), J(o, t);
 					}, [() => r("nearPlayers"), () => i().players.map((e) => `${e.name} (${Math.round(e.distance)} m)`).join(", ")]), q(e, t);
@@ -4184,16 +4309,16 @@ function go(e, t) {
 					!a() && i().players?.length && e(le);
 				}), N(f);
 				var ue = B(f, 2), O = R(ue), k = (e) => {
-					var t = Xa(), n = R(t), a = z(n, !0);
+					var t = no(), n = R(t), a = z(n, !0);
 					Z(B(n, 2), 17, () => (i().entities ?? []).slice(0, 8), X, (e, t) => {
 						var n = /* @__PURE__ */ P(() => m(W(t), 2));
 						let r = () => W(n)[0], i = () => W(n)[1];
-						var a = Ja(), o = R(a), s = z(o, !0), c = z(B(o), !0);
+						var a = eo(), o = R(a), s = z(o, !0), c = z(B(o), !0);
 						N(a), V(() => {
 							J(s, r()), J(c, i());
 						}), q(e, a);
 					}, (e) => {
-						q(e, Ya());
+						q(e, to());
 					}), N(t), V((e) => J(a, e), [() => r("entitiesNear")]), q(e, t);
 				};
 				Y(O, (e) => {
@@ -4203,12 +4328,12 @@ function go(e, t) {
 				N(de), Z(B(de, 2), 17, () => (i().tiles ?? []).slice(0, 8), X, (e, t) => {
 					var n = /* @__PURE__ */ P(() => m(W(t), 2));
 					let r = () => W(n)[0], i = () => W(n)[1];
-					var a = Ja(), o = R(a), s = z(o, !0), c = z(B(o), !0);
+					var a = eo(), o = R(a), s = z(o, !0), c = z(B(o), !0);
 					N(a), V(() => {
 						J(s, r()), J(c, i());
 					}), q(e, a);
 				}, (e) => {
-					q(e, Ya());
+					q(e, to());
 				}), N(A), N(ue), N(o), V((e, t, r, a, o, s, c, f, p, m, g, y, x, ee, C) => {
 					J(l, n()), J(u, ` ${i().name ?? ""} `), J(d, e), J(h, t), J(_, `${i().world ?? ""} · ${r ?? ""} ${a ?? ""} ${o ?? ""} `), J(v, `(${s ?? ""} ${c ?? ""})`), J(b, f), J(S, `${i().biome ?? ""} · ${p ?? ""} ${i().light ?? ""}`), J(te, m), J(w, `${i().gameMode ?? ""}${g ?? ""}${i().vehicle ? " · " + i().vehicle : ""}${i().op ? " · OP" : ""}`), J(D, y), J(se, `${i().client ?? "-" ?? ""} · ${x ?? ""} ${i().protocol ?? ""} · ${i().locale ?? ""} · ${ee ?? ""} ${i().viewDistance ?? ""} · Ping ${i().ping ?? ""} ms`), J(fe, `${C ?? ""} `), J(pe, i().tileArea);
 				}, [
@@ -4233,10 +4358,10 @@ function go(e, t) {
 		Y(s, (e) => {
 			W(_).length && e(c);
 		}), N(i), q(e, i);
-	}, ve = (e) => {
-		var n = ao(), a = R(n);
+	}, ye = (e) => {
+		var n = fo(), a = R(n);
 		Z(a, 21, () => W(C), (e) => e.id, (e, t) => {
-			var n = eo();
+			var n = oo();
 			let r;
 			var i = R(n), a = z(i, !0), o = B(i), s = z(o, !0), c = z(B(o), !0);
 			N(n), V(() => {
@@ -4245,7 +4370,7 @@ function go(e, t) {
 		}), N(a);
 		var o = B(a, 2), s = R(o), c = z(s, !0), l = B(s, 2);
 		Z(l, 21, () => W(re), X, (e, t) => {
-			var n = to();
+			var n = so();
 			let i;
 			var a = z(n, !0);
 			V((e) => {
@@ -4294,7 +4419,7 @@ function go(e, t) {
 		});
 		var d = B(u, 2), f = R(d), p = R(f), m = R(p), h = z(B(m), !0);
 		N(p), Z(B(p, 2), 17, () => t.log.server?.worlds ?? [], X, (e, t) => {
-			var n = no(), r = R(n), a = R(r), o = z(B(a));
+			var n = co(), r = R(n), a = R(r), o = z(B(a));
 			N(r);
 			var s = z(B(r, 2));
 			N(n), V((e, n, r, i) => {
@@ -4307,9 +4432,9 @@ function go(e, t) {
 			]), q(e, n);
 		}), N(f);
 		var g = B(f, 2), _ = (e) => {
-			var n = io(), i = R(n), a = R(i), o = z(B(a), !0);
+			var n = uo(), i = R(n), a = R(i), o = z(B(a), !0);
 			N(i), Z(B(i, 2), 17, () => t.log.hotChunks, X, (e, t) => {
-				var n = ro(), r = R(n), i = R(r), a = z(B(i), !0);
+				var n = lo(), r = R(n), i = R(r), a = z(B(i), !0);
 				N(r);
 				var o = z(B(r), !0);
 				N(n), V((e) => {
@@ -4329,8 +4454,8 @@ function go(e, t) {
 			() => r("worlds"),
 			() => r("atCreation")
 		]), q(e, n);
-	}, ye = (e) => {
-		var n = fo(), i = R(n), a = R(i);
+	}, be = (e) => {
+		var n = vo(), i = R(n), a = R(i);
 		Z(a, 21, () => [
 			["all", r("all")],
 			["console", r("console")],
@@ -4338,7 +4463,7 @@ function go(e, t) {
 		], X, (e, t) => {
 			var n = /* @__PURE__ */ P(() => m(W(t), 2));
 			let r = () => W(n)[0], i = () => W(n)[1];
-			var a = to();
+			var a = so();
 			let o;
 			var s = z(a, !0);
 			V(() => {
@@ -4346,7 +4471,7 @@ function go(e, t) {
 			}), G("click", a, () => L(se, r(), !0)), q(e, a);
 		}), N(a);
 		var o = B(a, 2), s = (e) => {
-			var t = oo();
+			var t = po();
 			Z(t, 21, () => [
 				["info", "Info"],
 				["warn", r("warnings")],
@@ -4354,7 +4479,7 @@ function go(e, t) {
 			], X, (e, t) => {
 				var n = /* @__PURE__ */ P(() => m(W(t), 2));
 				let r = () => W(n)[0], i = () => W(n)[1];
-				var a = to();
+				var a = so();
 				let o;
 				var s = z(a, !0);
 				V(() => {
@@ -4368,7 +4493,7 @@ function go(e, t) {
 		var c = B(o, 2);
 		oi(c), N(i);
 		var u = B(i, 2), d = R(u), f = (e) => {
-			var t = so(), n = z(t, !0);
+			var t = mo(), n = z(t, !0);
 			V((e) => J(n, e), [() => r("older", { count: W(de) })]), G("click", t, () => L(ue, W(ue) + 300)), q(e, t);
 		};
 		Y(d, (e) => {
@@ -4376,10 +4501,10 @@ function go(e, t) {
 		});
 		var p = B(d, 2);
 		Z(p, 17, () => W(fe), X, (e, t, n) => {
-			var r = lo();
+			var r = go();
 			let i;
 			var a = R(r), o = z(a, !0), s = B(a, 2), c = (e) => {
-				var n = co(), r = z(n, !0);
+				var n = ho(), r = z(n, !0);
 				V(() => {
 					ni(n, `--c: ${W(t).color ?? ""}`), J(r, W(t).source);
 				}), q(e, n);
@@ -4395,29 +4520,29 @@ function go(e, t) {
 				}), J(o, e), J(u, W(t).text);
 			}, [() => l(W(t).time)]), G("click", r, () => L(v, W(t).time, !0)), q(e, r);
 		}, (e) => {
-			var t = uo(), n = z(t, !0);
+			var t = _o(), n = z(t, !0);
 			V((e) => J(n, e), [() => r("empty")]), q(e, t);
 		});
 		var h = B(p, 2), g = (e) => {
-			var t = so(), n = z(t, !0);
+			var t = mo(), n = z(t, !0);
 			V((e) => J(n, e), [() => r("newer", { count: W(k).length - W(de) - W(fe).length })]), G("click", t, () => L(O, W(O) + 300)), q(e, t);
 		};
 		Y(h, (e) => {
 			W(de) + W(fe).length < W(k).length && e(g);
 		});
 		var _ = B(h, 2), y = (e) => {
-			var t = uo(), n = z(t, !0);
+			var t = _o(), n = z(t, !0);
 			V((e) => J(n, e), [() => r("cut")]), q(e, t);
 		};
 		Y(_, (e) => {
 			t.log.console?.cut && e(y);
 		}), N(u), gi(u, (e) => L(pe, e), () => W(pe)), N(n), V((e) => Q(c, "placeholder", e), [() => r("search")]), ui(c, () => W(le), (e) => L(le, e)), q(e, n);
-	}, be = (e) => {
-		var n = mo(), i = R(n), a = R(i), o = z(a, !0), c = B(a, 2), l = R(c), d = z(l, !0), f = B(l), p = z(f, !0), m = B(f, 3), h = z(m, !0), g = B(m, 3), _ = z(g, !0), v = B(g, 3), y = z(v, !0), b = B(v, 2), x = z(b, !0), S = B(b), ee = z(S), te = B(S, 2), C = z(te, !0), w = B(te), T = z(w, !0), ne = B(w, 2), re = z(ne, !0), ie = B(ne), ae = z(ie, !0), E = B(ie, 2), D = z(E, !0), oe = B(E), se = z(oe), ce = B(oe, 2), le = z(ce, !0), ue = z(B(ce), !0);
+	}, xe = (e) => {
+		var n = bo(), i = R(n), a = R(i), o = z(a, !0), c = B(a, 2), l = R(c), d = z(l, !0), f = B(l), p = z(f, !0), m = B(f, 3), h = z(m, !0), g = B(m, 3), _ = z(g, !0), v = B(g, 3), y = z(v, !0), b = B(v, 2), x = z(b, !0), S = B(b), ee = z(S), te = B(S, 2), C = z(te, !0), w = B(te), T = z(w, !0), ne = B(w, 2), re = z(ne, !0), ie = B(ne), ae = z(ie, !0), E = B(ie, 2), D = z(E, !0), oe = B(E), se = z(oe), ce = B(oe, 2), le = z(ce, !0), ue = z(B(ce), !0);
 		N(c), N(i);
 		var O = B(i, 2), k = R(O), A = z(k, !0), de = B(k, 2);
 		Z(de, 21, () => t.log.server?.plugins ?? [], X, (e, t) => {
-			var n = po();
+			var n = yo();
 			let r;
 			var i = R(n), a = z(B(i), !0);
 			N(n), V(() => {
@@ -4440,15 +4565,15 @@ function go(e, t) {
 		]), q(e, n);
 	};
 	Y(M, (e) => {
-		W(x) === "module" ? e(ge) : W(x) === "map" ? e(_e, 1) : W(x) === "perf" ? e(ve, 2) : W(x) === "log" ? e(ye, 3) : W(x) === "server" && e(be, 4);
+		W(x) === "module" ? e(ge) : W(x) === "lootbox" ? e(_e, 1) : W(x) === "map" ? e(ve, 2) : W(x) === "perf" ? e(ye, 3) : W(x) === "log" ? e(be, 4) : W(x) === "server" && e(xe, 5);
 	}), N(me), q(e, me), ze();
 }
 pr(["click"]);
 //#endregion
 //#region src/ticketlog/viewer/main.js
-function _o(e, t, n = "de") {
+function Co(e, t, n = "de") {
 	e.classList.add("mr-tlog-root");
-	let r = kr(go, {
+	let r = kr(So, {
 		target: e,
 		props: {
 			log: t,
@@ -4458,4 +4583,4 @@ function _o(e, t, n = "de") {
 	return { destroy: () => Nr(r) };
 }
 //#endregion
-export { _o as mountTicketLog };
+export { Co as mountTicketLog };
